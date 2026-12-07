@@ -42,11 +42,7 @@
           <pre>{{ EXAMPLE_VIDEO }}</pre>
 
           <h4>可用模板占位符</h4>
-          <p class="guide-note">
-            {{'{{model}}'}} {{'{{prompt}}'}} {{'{{promptText}}'}} {{'{{images}}'}} {{'{{images[0]}}'}} {{'{{image}}'}}
-            {{'{{videoUrls}}'}} {{'{{duration}}'}} {{'{{ratio}}'}} {{'{{resolution}}'}} {{'{{size}}'}}
-            {{'{{apiKey}}'}} {{'{{baseUrl}}'}} {{'{{taskId}}'}} {{'{{mode}}'}} {{'{{type}}'}}
-          </p>
+          <p class="guide-note">{{ PLACEHOLDERS }}</p>
           <p class="guide-note">
             路径支持点路径（如 <code>data.0.url</code>）与多个候选（逗号分隔）；轮询路径可用 <code>{taskId}</code> 占位。
           </p>
@@ -92,6 +88,12 @@ import { ElMessage } from 'element-plus';
 import { useCool } from '/@/cool';
 import CrudPage from '../components/CrudPage.vue';
 import { MODES, RATIOS, RESOLUTIONS, parseParams } from '../utils/templateConfig';
+
+// 占位符文本含双花括号，必须放在脚本里渲染，避免被 Vue 模板当作插值表达式
+const PLACEHOLDERS =
+  '{{model}} {{prompt}} {{promptText}} {{images}} {{images[0]}} {{image}}\n' +
+  '{{videoUrls}} {{duration}} {{ratio}} {{resolution}} {{size}}\n' +
+  '{{apiKey}} {{baseUrl}} {{taskId}} {{mode}} {{type}}';
 
 const { service } = useCool();
 
