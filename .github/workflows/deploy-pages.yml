@@ -1,0 +1,51 @@
+name: Deploy VidBirch Admin to GitHub Pages
+
+on:
+  push:
+    branches: [8.x]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          VITE_BASE: /vidbirch-admin/
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+          VITE_NAME: VidBirch 管理后台
+          VITE_TIMEOUT: '30000'
+        run: npm run build-static
+      - name: Write runtime config for APK
+        env:
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+        run: |
+          printf '{"apiBase":"%s"}\n' "$VITE_API_BASE" > dist/config.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
