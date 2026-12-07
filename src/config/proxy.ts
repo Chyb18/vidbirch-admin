@@ -1,13 +1,13 @@
 const proxy = {
-	// 与用户端、GitHub 上的 config.json 保持一致（NATAPP 公网隧道 → 本机 8001）
+	// 本机开发：后台页面 http://localhost 直连本机后端，避开浏览器混合内容拦截
 	'/dev/': {
-		target: 'http://b6e6bd2d.natappfree.cc',
+		target: 'http://127.0.0.1:8001',
 		changeOrigin: true,
 		rewrite: (path: string) => path.replace(/^\/dev/, '')
 	},
 
 	'/prod/': {
-		target: 'http://b6e6bd2d.natappfree.cc',
+		target: 'http://127.0.0.1:8001',
 		changeOrigin: true,
 		rewrite: (path: string) => path.replace(/^\/prod/, '')
 	}
