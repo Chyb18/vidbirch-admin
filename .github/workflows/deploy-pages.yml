@@ -27,15 +27,16 @@ jobs:
       - name: Build
         env:
           VITE_BASE: /vidbirch-admin/
-          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+          # 管理后台预览在本机浏览器打开，直接请求本机后端，避免公网隧道域名轮换
+          VITE_API_BASE: http://127.0.0.1:8001
           VITE_NAME: VidBirch 管理后台
           VITE_TIMEOUT: '30000'
         run: npm run build-static
       - name: Write runtime config for APK
         env:
-          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+          APK_API_BASE: ${{ vars.APK_API_BASE }}
         run: |
-          printf '{"apiBase":"%s"}\n' "$VITE_API_BASE" > dist/config.json
+          printf '{"apiBase":"%s"}\n' "$APK_API_BASE" > dist/config.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
